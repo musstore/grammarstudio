@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grammar Around Us — At Darul Muttaqien Studio</title>
+
+  <!-- Google Fonts: Epilogue (Display & Headings) + DM Sans (Body & UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Epilogue:ital,wght@0,500;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS with Custom Font & Color Tokens -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['"Epilogue"', 'sans-serif'],
+            sans: ['"DM Sans"', 'sans-serif']
+          },
+          colors: {
+            cream: '#F4F2EE',
+            ink: '#161616',
+            navHome: '#A93226',
+            navTenses: '#E65100',
+            navQuiz: '#2874A6',
+            navProgress: '#1E8449',
+            navReference: '#7D3C98',
+            cardBlue: '#4361EE',
+            cardCoral: '#F46A38',
+            cardMaroon: '#8E1B3A'
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-cream text-ink font-sans antialiased selection:bg-cardCoral/30 selection:text-ink">
+
+  <!-- Warm Off-White Ambient Pattern Layer (User Uploaded Background Asset) -->
+  <div class="bg-texture-layer" aria-hidden="true"></div>
+
+  <!-- Confetti Celebration Canvas (Triggered on Quiz Completion) -->
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- =======================================================================
+       MANDATORY STUDENT LOGIN GATE (PERSONALIZED SESSION ENGINE)
+  ======================================================================== -->
+  <div id="entry-gate" class="entry-gate" aria-modal="true" role="dialog" aria-labelledby="gate-heading">
+    <div class="gate-shell">
+      <div class="gate-card">
+        <div class="gate-form-side">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="logo-circle">GS</div>
+            <div>
+              <span class="font-heading font-extrabold text-sm tracking-tight block leading-none">GRAMMAR AROUND US</span>
+              <span class="text-xs text-neutral-500 font-medium">At Darul Muttaqien English Studio</span>
+            </div>
+          </div>
+
+          <span class="inline-block px-3 py-1 rounded-full bg-cardBlue/10 text-cardBlue text-xs font-bold tracking-wider uppercase mb-4">
+            Student Access Portal
+          </span>
+
+          <h1 id="gate-heading" class="font-heading font-extrabold text-4xl sm:text-5xl tracking-[-0.03em] leading-[1.06] text-ink mb-4">
+            Learn English with<br />
+            <span class="relative inline-block text-navTenses">
+              interactive cards.
+              <svg class="gate-underline" viewBox="0 0 260 16" fill="none" aria-hidden="true">
+                <path d="M4 12C68 3 185 2 256 10" stroke="#F46A38" stroke-width="4" stroke-linecap="round" />
+              </svg>
+            </span>
+          </h1>
+
+          <p class="text-neutral-600 text-sm sm:text-base mb-7 leading-relaxed">
+            Masukkan nama lengkapmu untuk membuka dek kartu materi pribadi, menyimpan riwayat bacaan, dan menghasilkan set kuis Reading &amp; Listening acak khusus untukmu.
+          </p>
+
+          <form id="login-form" class="space-y-4" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5">
+              <div class="sm:col-span-7">
+                <label for="student-name-input" class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1.5">
+                  Full Name <span class="text-navHome">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="student-name-input"
+                  name="fullName"
+                  placeholder="e.g., Siti Rahmawati"
+                  autocomplete="name"
+                  required
+                  class="w-full px-4 py-3.5 rounded-2xl border border-neutral-300 bg-white text-ink font-medium focus:outline-none focus:border-cardBlue focus:ring-4 focus:ring-cardBlue/15 transition"
+                />
+                <span id="name-error" class="block text-xs font-semibold text-navHome mt-1.5 min-h-[16px]" role="alert"></span>
+              </div>
+
+              <div class="sm:col-span-5">
+                <label for="student-class-input" class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1.5">
+                  Class <span class="text-neutral-400 font-normal">(Optional)</span>
+                </label>
+                <input
+                  type="text"
+                  id="student-class-input"
+                  name="studentClass"
+                  placeholder="e.g., Grade 8A"
+                  autocomplete="organization"
+                  class="w-full px-4 py-3.5 rounded-2xl border border-neutral-300 bg-white text-ink font-medium focus:outline-none focus:border-cardBlue focus:ring-4 focus:ring-cardBlue/15 transition"
+                />
+              </div>
+            </div>
+
+            <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-navTenses text-white font-heading font-bold text-sm uppercase tracking-wide shadow-lg shadow-navTenses/25 hover:scale-[1.03] active:scale-[0.99] transition">
+              <span>Masuk ke Grammar Studio</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </form>
+
+          <div id="recent-profiles-wrap" class="mt-6 pt-5 border-t border-neutral-200 hidden">
+            <p class="text-[11px] font-bold uppercase tracking-widest text-neutral-500 mb-2.5">Profil Siswa Tersimpan di Perangkat Ini</p>
+            <div id="recent-profiles-list" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+
+        <!-- Visual Side with User Uploaded Study Banner -->
+        <div class="gate-visual-side">
+          <img
+            src="assets/images/lets-study-banner.png"
+            alt="Let's Study — Make every day a new opportunity to gain knowledge"
+            class="w-full h-full object-cover"
+          />
+          <div class="gate-visual-badge">
+            <span class="font-heading font-bold text-xs tracking-wider uppercase">At Darul Muttaqien</span>
+            <span class="text-[11px] opacity-80">9 Interactive Cards · 30+ Exam Questions</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MINIMALIST HEADER WITH CIRCULAR LOGO & COLORED PILL NAVBAR
+  ======================================================================== -->
+  <header id="site-header" class="site-header">
+    <div class="max-w-[1320px] mx-auto px-4 sm:px-8 h-full flex items-center justify-between gap-3">
+      <!-- Top-Left: Circular Logo + Active Student Pill -->
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="#home" class="logo-anchor flex items-center gap-3 group" data-nav="home" title="Back to Home Deck">
+          <div class="logo-circle group-hover:scale-105 transition-transform">
+            <span>G</span>
+          </div>
+          <div class="hidden sm:block leading-tight">
+            <span class="font-heading font-extrabold text-[13px] tracking-[-0.02em] block text-ink">GRAMMAR STUDIO</span>
+            <span class="text-[11px] text-neutral-500 font-medium block">At Darul Muttaqien</span>
+          </div>
+        </a>
+
+        <div id="user-badge" class="hidden items-center gap-2 pl-3 pr-1.5 py-1 rounded-full bg-white/90 border border-neutral-200/90 shadow-sm text-xs">
+          <span class="w-2 h-2 rounded-full bg-navProgress shrink-0"></span>
+          <span id="nav-student-name" class="font-bold text-ink max-w-[110px] truncate">Student</span>
+          <span id="nav-student-class" class="hidden md:inline text-neutral-500"></span>
+          <button type="button" id="switch-user-btn" class="px-2.5 py-1 rounded-full bg-cream hover:bg-ink hover:text-white text-[10px] font-heading font-bold uppercase tracking-wider transition">
+            Switch
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button type="button" id="mobile-menu-toggle" class="lg:hidden w-10 h-10 rounded-full bg-white border border-neutral-300 flex flex-col items-center justify-center gap-1.5 shadow-sm" aria-label="Toggle Menu" aria-expanded="false">
+        <span class="w-4 h-0.5 bg-ink rounded-full"></span>
+        <span class="w-4 h-0.5 bg-ink rounded-full"></span>
+      </button>
+
+      <!-- Top-Right: Pill-Shaped Colored Navbar (Epilogue Uppercase/Semibold) -->
+      <nav id="main-nav" class="pill-navbar" aria-label="Primary Navigation">
+        <button type="button" class="nav-pill nav-pill-home active" data-view="home">HOME</button>
+        <button type="button" class="nav-pill nav-pill-tenses" data-view="tenses">TENSES / MATERI</button>
+        <button type="button" class="nav-pill nav-pill-quiz" data-view="quiz">QUIZ</button>
+        <button type="button" class="nav-pill nav-pill-progress" data-view="progress">PROGRESS</button>
+        <button type="button" class="nav-pill nav-pill-reference" data-view="reference">REFERENCE</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       MAIN SINGLE-PAGE VIEWS
+  ======================================================================== -->
+  <main id="app-main" class="relative z-10 min-h-[calc(100vh-84px)]">
+
+    <!-- =====================================================================
+         VIEW 1: HOME — ARC CARD DECK CAROUSEL (TENSES-AROUND-US INSPIRED)
+    ====================================================================== -->
+    <section id="view-home" class="view active" aria-labelledby="home-deck-title">
+      <div class="max-w-[1380px] mx-auto px-4 sm:px-8 pt-4 sm:pt-8 pb-16">
+
+        <!-- Subtle Category Legend & Student Welcome Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4 sm:mb-6">
+          <div class="flex flex-wrap items-center gap-2 text-xs font-medium">
+            <span class="text-neutral-500 mr-1 font-semibold">Kategori Kartu:</span>
+            <button type="button" class="cat-jump-pill bg-cardBlue text-white" data-jump-theme="blue">
+              <span class="w-1.5 h-1.5 rounded-full bg-white"></span> Basic / Past
+            </button>
+            <button type="button" class="cat-jump-pill bg-cardCoral text-ink" data-jump-theme="coral">
+              <span class="w-1.5 h-1.5 rounded-full bg-ink"></span> Intermediate / Future
+            </button>
+            <button type="button" class="cat-jump-pill bg-cardMaroon text-white" data-jump-theme="maroon">
+              <span class="w-1.5 h-1.5 rounded-full bg-white"></span> Advanced / Present
+            </button>
+          </div>
+
+          <div class="flex items-center gap-3 text-xs">
+            <span id="hero-greeting" class="font-heading font-bold uppercase tracking-wider text-neutral-600">WELCOME</span>
+            <span id="deck-read-pill" class="px-3 py-1 rounded-full bg-white border border-neutral-200 font-bold text-navProgress shadow-sm">
+              0 / 9 Dibaca
+            </span>
+          </div>
+        </div>
+
+        <!-- ARC CARD DECK CAROUSEL STAGE -->
+        <div class="arc-deck-wrapper">
+          <button type="button" id="deck-prev-btn" class="deck-nav-arrow deck-arrow-left" aria-label="Previous card">←</button>
+
+          <div id="arc-deck-viewport" class="arc-deck-viewport" tabindex="0" aria-label="Interactive Grammar Card Deck">
+            <div id="arc-deck-track" class="arc-deck-track">
+              <!-- 9 Curved Arc Cards dynamically generated by app.js -->
+            </div>
+          </div>
+
+          <button type="button" id="deck-next-btn" class="deck-nav-arrow deck-arrow-right" aria-label="Next card">→</button>
+        </div>
+
+        <!-- Carousel Dot Indicators -->
+        <div id="deck-dots" class="flex items-center justify-center gap-2 mt-2 mb-8" role="tablist" aria-label="Card Deck Pagination"></div>
+
+        <!-- BOTTOM HERO TYPOGRAPHY WITH HAND-DRAWN CURVED UNDERLINE -->
+        <div class="text-center max-w-2xl mx-auto">
+          <h1 id="home-deck-title" class="font-heading font-extrabold text-4xl sm:text-6xl tracking-[-0.03em] leading-[1.06] text-ink mb-4">
+            Grammar
+            <span class="relative inline-block px-1">
+              Around Us
+              <svg class="hero-handdrawn-underline" viewBox="0 0 320 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M6 15.5C78 5.2 214 2.8 314 14.2" stroke="#E65100" stroke-width="5.5" stroke-linecap="round" />
+                <path d="M28 19.5C110 13 215 11.5 292 17.5" stroke="#4361EE" stroke-width="2.5" stroke-linecap="round" opacity="0.65" />
+              </svg>
+            </span>
+          </h1>
+
+          <p class="font-sans text-neutral-600 text-base sm:text-lg leading-relaxed mb-7">
+            Geser deretan kartu melengkung di atas dengan <em>drag</em> atau <em>mouse wheel</em>, lalu klik kartu mana saja untuk mendalami materi <strong>Parts of Speech, Nouns, &amp; Tenses</strong>.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button type="button" id="open-center-card-btn" class="px-7 py-3.5 rounded-full bg-ink text-white font-heading font-bold text-xs sm:text-sm uppercase tracking-wider shadow-lg hover:scale-105 transition">
+              Buka Kartu Tengah →
+            </button>
+            <button type="button" class="px-7 py-3.5 rounded-full bg-navQuiz text-white font-heading font-bold text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-navQuiz/20 hover:scale-105 transition" data-goto="quiz">
+              Mulai Quiz 10 Soal
+            </button>
+            <button type="button" class="px-7 py-3.5 rounded-full bg-white text-ink border border-neutral-300 font-heading font-bold text-xs sm:text-sm uppercase tracking-wider hover:scale-105 hover:border-ink transition" data-goto="tenses">
+              Buka Lab Tenses
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 2: TENSES / MATERI (INTERACTIVE NOUN-TO-TENSE BUILDER & MODULES)
+    ====================================================================== -->
+    <section id="view-tenses" class="view" aria-labelledby="tenses-title">
+      <div class="max-w-[1240px] mx-auto px-4 sm:px-8 pt-8 pb-20">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-7 border-b border-neutral-300/80 mb-10">
+          <div>
+            <span class="inline-block px-3.5 py-1 rounded-full bg-navTenses text-white font-heading font-bold text-[11px] uppercase tracking-widest mb-3">
+              Tenses &amp; Materi Interaktif
+            </span>
+            <h1 id="tenses-title" class="font-heading font-extrabold text-3xl sm:text-5xl tracking-[-0.03em] leading-[1.08]">
+              Noun-to-Tense Builder &amp; <span class="text-navTenses">Core Lessons</span>
+            </h1>
+          </div>
+          <p class="text-neutral-600 text-sm sm:text-base max-w-md">
+            Eksplorasi bagaimana <strong>Proper, Common,</strong> dan <strong>Collective Nouns</strong> menentukan bentuk kata kerja di 4 tenses utama bahasa Inggris.
+          </p>
+        </div>
+
+        <!-- Interactive Noun-to-Tense Builder -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-14">
+          <div class="lg:col-span-6 bg-white/95 rounded-[22px] border border-neutral-200/90 p-6 sm:p-7 shadow-sm space-y-6">
+            <div>
+              <span class="block font-heading font-bold text-[11px] uppercase tracking-widest text-neutral-500 mb-3">
+                01 · Pilih Subject (Jenis Noun)
+              </span>
+              <div id="builder-subjects" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <div>
+              <span class="block font-heading font-bold text-[11px] uppercase tracking-widest text-neutral-500 mb-3">
+                02 · Pilih Kata Kerja (Action Verb)
+              </span>
+              <div id="builder-verbs" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <div>
+              <span class="block font-heading font-bold text-[11px] uppercase tracking-widest text-neutral-500 mb-3">
+                03 · Pilih Tense
+              </span>
+              <div id="builder-tenses" class="flex flex-wrap gap-2"></div>
+            </div>
+          </div>
+
+          <div id="builder-stage-card" class="lg:col-span-6 rounded-[22px] p-7 sm:p-9 flex flex-col justify-between gap-6 shadow-xl transition-colors duration-300 bg-cardBlue text-white">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="stage-noun-tag" class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-bold tracking-wider uppercase">PROPER NOUN</span>
+              <span id="stage-tense-tag" class="px-3 py-1 rounded-full bg-black/20 text-xs font-bold tracking-wider uppercase">SIMPLE PRESENT</span>
+            </div>
+
+            <div id="stage-sentence" class="font-heading font-extrabold text-2xl sm:text-4xl tracking-[-0.02em] leading-snug"></div>
+
+            <div class="space-y-4 pt-5 border-t border-white/20">
+              <div>
+                <span class="block text-[11px] font-bold uppercase tracking-widest opacity-80 mb-1">Rumus Grammar</span>
+                <p id="stage-formula" class="font-heading font-bold text-base sm:text-lg"></p>
+              </div>
+              <div>
+                <span class="block text-[11px] font-bold uppercase tracking-widest opacity-80 mb-1">Penjelasan Subject-Verb Agreement</span>
+                <p id="stage-explanation" class="text-sm leading-relaxed opacity-90"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Complete Reference Matrix -->
+        <div class="bg-white/95 rounded-[22px] border border-neutral-200 p-6 sm:p-8 shadow-sm mb-14">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <h2 class="font-heading font-extrabold text-xl sm:text-2xl tracking-[-0.02em]">Matriks Noun &amp; 4 Basic Tenses</h2>
+            <span class="text-xs text-neutral-500 font-medium">Perbandingan Singular, Plural &amp; Collective Agreement</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="border-b-2 border-ink text-[11px] font-heading font-bold uppercase tracking-wider text-neutral-500">
+                  <th class="py-3.5 px-4">Noun Subject Type</th>
+                  <th class="py-3.5 px-4">Simple Present</th>
+                  <th class="py-3.5 px-4">Present Continuous</th>
+                  <th class="py-3.5 px-4">Simple Past</th>
+                  <th class="py-3.5 px-4">Simple Future</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-neutral-200">
+                <tr class="hover:bg-cream/60 transition">
+                  <td class="py-4 px-4"><strong class="font-heading">Proper Noun (Singular)</strong><br /><span class="text-xs text-neutral-500">Siti</span></td>
+                  <td class="py-4 px-4">Siti <strong class="text-cardBlue">studies</strong> English.</td>
+                  <td class="py-4 px-4">Siti <strong class="text-cardBlue">is studying</strong> now.</td>
+                  <td class="py-4 px-4">Siti <strong class="text-cardBlue">visited</strong> the library.</td>
+                  <td class="py-4 px-4">Siti <strong class="text-cardBlue">will visit</strong> tomorrow.</td>
+                </tr>
+                <tr class="hover:bg-cream/60 transition">
+                  <td class="py-4 px-4"><strong class="font-heading">Common Noun (Plural)</strong><br /><span class="text-xs text-neutral-500">The students</span></td>
+                  <td class="py-4 px-4">The students <strong class="text-navTenses">study</strong> English.</td>
+                  <td class="py-4 px-4">The students <strong class="text-navTenses">are studying</strong> now.</td>
+                  <td class="py-4 px-4">The students <strong class="text-navTenses">visited</strong> the library.</td>
+                  <td class="py-4 px-4">The students <strong class="text-navTenses">will visit</strong> tomorrow.</td>
+                </tr>
+                <tr class="hover:bg-cream/60 transition">
+                  <td class="py-4 px-4"><strong class="font-heading">Collective (One Unit)</strong><br /><span class="text-xs text-neutral-500">The team</span></td>
+                  <td class="py-4 px-4">The team <strong class="text-cardMaroon">plays</strong> well.</td>
+                  <td class="py-4 px-4">The team <strong class="text-cardMaroon">is playing</strong> well.</td>
+                  <td class="py-4 px-4">The team <strong class="text-cardMaroon">visited</strong> the stadium.</td>
+                  <td class="py-4 px-4">The team <strong class="text-cardMaroon">will visit</strong> Riyadh.</td>
+                </tr>
+                <tr class="hover:bg-cream/60 transition">
+                  <td class="py-4 px-4"><strong class="font-heading">Collective (Individuals)</strong><br /><span class="text-xs text-neutral-500">The committee</span></td>
+                  <td class="py-4 px-4">The committee <strong class="text-navProgress">disagree</strong> often.</td>
+                  <td class="py-4 px-4">The committee <strong class="text-navProgress">are debating</strong> now.</td>
+                  <td class="py-4 px-4">The committee <strong class="text-navProgress">reviewed</strong> files.</td>
+                  <td class="py-4 px-4">The committee <strong class="text-navProgress">will announce</strong> soon.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- All 9 Deck Materials Quick Grid -->
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+            <div>
+              <h2 class="font-heading font-extrabold text-2xl sm:text-3xl tracking-[-0.02em]">Semua Kartu Materi Kurikulum</h2>
+              <p class="text-sm text-neutral-600">Klik kartu mana saja untuk membuka detail pembelajaran lengkap dan menandainya selesai.</p>
+            </div>
+          </div>
+          <div id="materi-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Populated dynamically by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 3: QUIZ (10 RANDOMIZED QUESTIONS: 5 READING + 5 LISTENING)
+    ====================================================================== -->
+    <section id="view-quiz" class="view" aria-labelledby="quiz-title">
+      <div class="max-w-[1240px] mx-auto px-4 sm:px-8 pt-8 pb-20">
+        <!-- Top Quiz Header -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-6 border-b border-neutral-300/80 mb-6">
+          <div>
+            <span class="inline-block px-3.5 py-1 rounded-full bg-navQuiz text-white font-heading font-bold text-[11px] uppercase tracking-widest mb-3">
+              Personalized 10-Question Exam
+            </span>
+            <h1 id="quiz-title" class="font-heading font-extrabold text-3xl sm:text-5xl tracking-[-0.03em] leading-[1.08]">
+              Reading &amp; Listening <span class="text-navQuiz">Quiz</span>
+            </h1>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="px-4 py-2 rounded-2xl bg-white border border-neutral-200 shadow-sm">
+              <span class="block text-[10px] font-bold uppercase tracking-widest text-neutral-400">Session ID</span>
+              <strong id="quiz-session-id" class="font-heading font-bold text-sm text-ink">ADM-0000</strong>
+            </div>
+            <div class="px-4 py-2 rounded-2xl bg-white border border-neutral-200 shadow-sm">
+              <span class="block text-[10px] font-bold uppercase tracking-widest text-neutral-400">Progress</span>
+              <strong id="quiz-progress-count" class="font-heading font-bold text-sm text-navQuiz">0 / 10</strong>
+            </div>
+            <div class="px-4 py-2 rounded-2xl bg-white border border-neutral-200 shadow-sm">
+              <span class="block text-[10px] font-bold uppercase tracking-widest text-neutral-400">Live Score</span>
+              <strong id="quiz-live-score" class="font-heading font-bold text-sm text-navProgress">0 Benar</strong>
+            </div>
+            <button type="button" id="new-quiz-btn" class="px-5 py-3 rounded-full bg-ink text-white font-heading font-bold text-xs uppercase tracking-wider hover:scale-105 transition">
+              ↻ Acak Soal Baru
+            </button>
+          </div>
+        </div>
+
+        <!-- Animated Top Progress Bar -->
+        <div class="w-full h-3 rounded-full bg-white border border-neutral-200 overflow-hidden mb-10 shadow-inner" aria-hidden="true">
+          <div id="quiz-progress-fill" class="h-full rounded-full bg-gradient-to-r from-cardBlue via-navQuiz to-navProgress transition-all duration-500" style="width: 0%"></div>
+        </div>
+
+        <!-- Celebration Result Banner (Revealed on Completion) -->
+        <div id="quiz-result-banner" class="hidden rounded-[24px] bg-navProgress text-white p-7 sm:p-9 mb-12 shadow-xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-6">
+              <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-widest mb-2">🎉 Quiz Completed!</span>
+              <h2 id="quiz-score-headline" class="font-heading font-extrabold text-4xl sm:text-5xl tracking-[-0.03em] mb-2">8 / 10 (80%)</h2>
+              <p id="quiz-score-message" class="text-white/90 text-sm sm:text-base"></p>
+            </div>
+            <div class="lg:col-span-3 flex gap-3">
+              <div class="flex-1 rounded-2xl bg-white/15 backdrop-blur-sm p-4 text-center">
+                <span class="block text-[10px] font-bold uppercase tracking-widest opacity-80">Reading</span>
+                <strong id="quiz-reading-score" class="font-heading font-extrabold text-2xl">0 / 5</strong>
+              </div>
+              <div class="flex-1 rounded-2xl bg-white/15 backdrop-blur-sm p-4 text-center">
+                <span class="block text-[10px] font-bold uppercase tracking-widest opacity-80">Listening</span>
+                <strong id="quiz-listening-score" class="font-heading font-extrabold text-2xl">0 / 5</strong>
+              </div>
+            </div>
+            <div class="lg:col-span-3 flex flex-col gap-2.5">
+              <button type="button" class="w-full px-5 py-3 rounded-full bg-white text-navProgress font-heading font-bold text-xs uppercase tracking-wider hover:scale-105 transition" data-goto="progress">
+                Lihat Progress →
+              </button>
+              <button type="button" id="retake-quiz-btn" class="w-full px-5 py-3 rounded-full bg-black/20 hover:bg-black/30 text-white font-heading font-bold text-xs uppercase tracking-wider transition">
+                Ulangi Soal Acak Baru
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PART 1: READING COMPREHENSION -->
+        <div class="mb-14">
+          <div class="flex flex-wrap items-center gap-3 mb-6">
+            <span class="px-3.5 py-1.5 rounded-full bg-cardBlue text-white font-heading font-bold text-xs uppercase tracking-wider">PART 01</span>
+            <h2 class="font-heading font-extrabold text-2xl sm:text-3xl tracking-[-0.02em]">Reading Comprehension</h2>
+            <span class="text-sm text-neutral-500 font-medium">(Soal 1–5 · Feedback Instan)</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+            <aside class="lg:col-span-5 lg:sticky lg:top-24 rounded-[22px] bg-cardBlue text-white p-6 sm:p-7 shadow-lg">
+              <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-[11px] font-bold uppercase tracking-widest mb-3">Reading Passage</span>
+              <h3 id="reading-passage-title" class="font-heading font-extrabold text-2xl tracking-[-0.02em] mb-4"></h3>
+              <p id="reading-passage-text" class="bg-white text-ink rounded-2xl p-5 text-[15px] leading-relaxed shadow-inner mb-4"></p>
+              <p class="text-xs text-white/80">
+                Pilih jawaban pada setiap kartu soal di samping untuk mendapatkan umpan balik hijau/merah dan pembahasan secara langsung.
+              </p>
+            </aside>
+
+            <div id="reading-questions-container" class="lg:col-span-7 space-y-5">
+              <!-- 5 Reading MCQs injected by app.js -->
+            </div>
+          </div>
+        </div>
+
+        <!-- PART 2: LISTENING COMPREHENSION (SCRIPT HIDDEN UNTIL FINISH) -->
+        <div class="mb-12">
+          <div class="flex flex-wrap items-center gap-3 mb-6">
+            <span class="px-3.5 py-1.5 rounded-full bg-cardMaroon text-white font-heading font-bold text-xs uppercase tracking-wider">PART 02</span>
+            <h2 class="font-heading font-extrabold text-2xl sm:text-3xl tracking-[-0.02em]">Listening Comprehension</h2>
+            <span class="text-sm text-neutral-500 font-medium">(Soal 6–10 · Teks Audio Tersembunyi Selama Ujian)</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+            <aside class="lg:col-span-5 lg:sticky lg:top-24 rounded-[22px] bg-cardMaroon text-white p-6 sm:p-7 shadow-lg">
+              <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-[11px] font-bold uppercase tracking-widest mb-3">Exam Audio · Script Hidden</span>
+              <h3 class="font-heading font-extrabold text-2xl tracking-[-0.02em] mb-2">Teacher Audio Narration</h3>
+              <p class="text-xs sm:text-sm text-white/85 mb-5">
+                Dengarkan cerita audio dengan saksama (maksimal 3× putar selama ujian). Transkrip lengkap otomatis terbuka setelah kamu menyelesaikan kuis.
+              </p>
+
+              <!-- 24-Bar Soundwave Visualizer -->
+              <div id="soundwave" class="soundwave mb-5" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+
+              <div class="flex items-center gap-2.5 mb-5">
+                <button type="button" id="audio-play-btn" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-cardCoral text-ink font-heading font-bold text-xs uppercase tracking-wider shadow-md hover:scale-[1.02] transition disabled:opacity-50">
+                  <span id="audio-btn-icon">▶</span>
+                  <span id="audio-btn-label">Play Audio</span>
+                </button>
+                <button type="button" id="audio-stop-btn" class="px-4 py-3.5 rounded-full bg-white/15 hover:bg-white/25 text-white font-heading font-bold text-xs uppercase disabled:opacity-40 transition" disabled>
+                  ■ Stop
+                </button>
+              </div>
+
+              <div class="flex items-center justify-between gap-3 pt-4 border-t border-white/20 mb-3">
+                <div>
+                  <span class="block text-[10px] font-bold uppercase tracking-widest opacity-75 mb-1.5">Playback Speed</span>
+                  <div class="flex gap-1.5">
+                    <button type="button" class="speed-btn" data-rate="0.85">0.85× Slow</button>
+                    <button type="button" class="speed-btn active" data-rate="1">1.0× Normal</button>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <span class="block text-[10px] font-bold uppercase tracking-widest opacity-75 mb-1">Plays Used</span>
+                  <strong id="audio-plays-count" class="font-heading font-extrabold text-base">0 / 3</strong>
+                </div>
+              </div>
+
+              <p id="audio-status-msg" class="text-xs font-medium text-white/90">Ready to play English narration.</p>
+
+              <!-- Unlocked ONLY AFTER Quiz Completion / Submission -->
+              <div id="unlocked-transcript" class="hidden mt-5 bg-white text-ink rounded-2xl p-5 shadow-md">
+                <span class="inline-block text-[10px] font-heading font-bold uppercase tracking-widest text-navProgress mb-1.5">✓ Transcript Unlocked for Self-Study</span>
+                <h4 id="transcript-title" class="font-heading font-extrabold text-lg mb-2"></h4>
+                <p id="transcript-text" class="text-sm text-neutral-700 leading-relaxed"></p>
+              </div>
+            </aside>
+
+            <div id="listening-questions-container" class="lg:col-span-7 space-y-5">
+              <!-- 5 Listening MCQs injected by app.js -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Quiz Submit / Finalize Bar -->
+        <div id="quiz-submit-bar" class="rounded-[22px] bg-white border-2 border-ink p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-md">
+          <div id="quiz-validation-msg" class="text-sm font-semibold text-navHome" role="alert">
+            Jawab seluruh 10 soal, lalu klik tombol Selesai untuk menyimpan skor &amp; membuka transkrip Listening!
+          </div>
+          <button type="button" id="submit-quiz-btn" class="w-full sm:w-auto px-8 py-4 rounded-full bg-navProgress text-white font-heading font-bold text-sm uppercase tracking-wider shadow-lg shadow-navProgress/25 hover:scale-105 transition">
+            Selesaikan &amp; Simpan Nilai 🎉
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 4: PROGRESS (REAL-TIME ANALYTICS & PRINTABLE RESULT SLIP)
+    ====================================================================== -->
+    <section id="view-progress" class="view" aria-labelledby="progress-title">
+      <div class="max-w-[1240px] mx-auto px-4 sm:px-8 pt-8 pb-20">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 pb-7 border-b border-neutral-300/80 mb-10">
+          <div>
+            <span class="inline-block px-3.5 py-1 rounded-full bg-navProgress text-white font-heading font-bold text-[11px] uppercase tracking-widest mb-3">
+              Real-Time Learning Analytics
+            </span>
+            <h1 id="progress-title" class="font-heading font-extrabold text-3xl sm:text-5xl tracking-[-0.03em] leading-[1.08]">
+              Performance Report:<br /><span id="report-student-name" class="text-navProgress">Student</span>
+            </h1>
+            <p id="report-student-meta" class="text-sm text-neutral-500 mt-2"></p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <button type="button" id="print-slip-btn" class="px-6 py-3.5 rounded-full bg-ink text-white font-heading font-bold text-xs uppercase tracking-wider hover:scale-105 transition shadow-md">
+              ⎙ Download / Print Result Slip
+            </button>
+            <button type="button" class="px-6 py-3.5 rounded-full bg-navQuiz text-white font-heading font-bold text-xs uppercase tracking-wider hover:scale-105 transition shadow-md" data-goto="quiz">
+              Ambil Quiz Baru →
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI Solid Accent Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+          <div class="rounded-[20px] bg-cardBlue text-white p-6 shadow-md">
+            <span class="block text-[11px] font-bold uppercase tracking-widest opacity-80 mb-2">Kartu Materi Dibaca</span>
+            <strong id="kpi-modules" class="font-heading font-extrabold text-4xl block mb-1">0 / 9</strong>
+            <span id="kpi-modules-sub" class="text-xs opacity-85">Klik kartu di Home untuk membaca</span>
+          </div>
+
+          <div class="rounded-[20px] bg-cardCoral text-ink p-6 shadow-md">
+            <span class="block text-[11px] font-bold uppercase tracking-widest opacity-75 mb-2">Rata-Rata Skor Quiz</span>
+            <strong id="kpi-average" class="font-heading font-extrabold text-4xl block mb-1">0%</strong>
+            <span id="kpi-best" class="text-xs opacity-80">Skor tertinggi: —</span>
+          </div>
+
+          <div class="rounded-[20px] bg-cardMaroon text-white p-6 shadow-md">
+            <span class="block text-[11px] font-bold uppercase tracking-widest opacity-80 mb-2">Total Sesi Quiz</span>
+            <strong id="kpi-sessions" class="font-heading font-extrabold text-4xl block mb-1">0</strong>
+            <span class="text-xs opacity-85">Sesi 10 soal terselesaikan</span>
+          </div>
+
+          <div class="rounded-[20px] bg-white border border-neutral-200 p-6 shadow-sm">
+            <span class="block text-[11px] font-bold uppercase tracking-widest text-neutral-500 mb-2">Reading vs Listening</span>
+            <strong id="kpi-split" class="font-heading font-extrabold text-3xl text-ink block mb-1">0% / 0%</strong>
+            <span class="text-xs text-neutral-500">Akurasi Reading / Listening</span>
+          </div>
+        </div>
+
+        <!-- Deck Reading Checklist Strip -->
+        <div class="bg-white/95 rounded-[22px] border border-neutral-200 p-6 sm:p-7 shadow-sm mb-8">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h2 class="font-heading font-extrabold text-xl tracking-[-0.02em]">Riwayat Kartu Materi yang Sudah Dibaca</h2>
+            <span class="text-xs text-neutral-500">Klik kartu untuk membuka ulang materinya</span>
+          </div>
+          <div id="progress-cards-checklist" class="flex flex-wrap gap-2.5"></div>
+        </div>
+
+        <!-- Mastery & Skill Comparison -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
+          <div class="bg-white/95 rounded-[22px] border border-neutral-200 p-6 sm:p-7 shadow-sm">
+            <h2 class="font-heading font-extrabold text-xl tracking-[-0.02em] mb-1">Grammar Mastery Breakdown</h2>
+            <p class="text-xs text-neutral-500 mb-5">Akurasi berdasarkan kategori soal kuis yang pernah dijawab</p>
+            <div id="mastery-bars" class="space-y-4"></div>
+          </div>
+
+          <div class="bg-white/95 rounded-[22px] border border-neutral-200 p-6 sm:p-7 shadow-sm flex flex-col justify-between gap-5">
+            <div>
+              <h2 class="font-heading font-extrabold text-xl tracking-[-0.02em] mb-1">Skill Comparison</h2>
+              <p class="text-xs text-neutral-500 mb-5">Perbandingan akurasi Reading vs. Listening</p>
+
+              <div class="space-y-4">
+                <div>
+                  <div class="flex justify-between text-sm font-semibold mb-1.5">
+                    <span>Part 01 · Reading Comprehension</span>
+                    <strong id="bar-reading-pct" class="text-cardBlue">0%</strong>
+                  </div>
+                  <div class="h-3 rounded-full bg-cream overflow-hidden">
+                    <div id="bar-reading-fill" class="h-full rounded-full bg-cardBlue transition-all duration-500" style="width:0%"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-sm font-semibold mb-1.5">
+                    <span>Part 02 · Listening Comprehension</span>
+                    <strong id="bar-listening-pct" class="text-cardMaroon">0%</strong>
+                  </div>
+                  <div class="h-3 rounded-full bg-cream overflow-hidden">
+                    <div id="bar-listening-fill" class="h-full rounded-full bg-cardMaroon transition-all duration-500" style="width:0%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-cream p-5 border-l-4 border-navProgress">
+              <span class="block font-heading font-bold text-[11px] uppercase tracking-widest text-navProgress mb-1">Personalized Feedback</span>
+              <p id="personalized-feedback-text" class="text-sm text-neutral-700 leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chronological Attempt History Table -->
+        <div class="bg-white/95 rounded-[22px] border border-neutral-200 p-6 sm:p-7 shadow-sm">
+          <h2 class="font-heading font-extrabold text-xl tracking-[-0.02em] mb-1">Riwayat Pengerjaan Quiz</h2>
+          <p class="text-xs text-neutral-500 mb-5">Disimpan otomatis di localStorage untuk akun siswa aktif</p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="border-b-2 border-ink text-[11px] font-heading font-bold uppercase tracking-wider text-neutral-500">
+                  <th class="py-3 px-4">Date &amp; Time</th>
+                  <th class="py-3 px-4">Session ID</th>
+                  <th class="py-3 px-4">Reading</th>
+                  <th class="py-3 px-4">Listening</th>
+                  <th class="py-3 px-4">Total Score</th>
+                  <th class="py-3 px-4">Status</th>
+                </tr>
+              </thead>
+              <tbody id="history-table-body" class="divide-y divide-neutral-200"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 5: REFERENCE (QUICK CHEAT-SHEETS + 45s NOUN SORTER MINI-GAME)
+    ====================================================================== -->
+    <section id="view-reference" class="view" aria-labelledby="reference-title">
+      <div class="max-w-[1240px] mx-auto px-4 sm:px-8 pt-8 pb-20">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 pb-7 border-b border-neutral-300/80 mb-10">
+          <div>
+            <span class="inline-block px-3.5 py-1 rounded-full bg-navReference text-white font-heading font-bold text-[11px] uppercase tracking-widest mb-3">
+              Reference &amp; Practice Arcade
+            </span>
+            <h1 id="reference-title" class="font-heading font-extrabold text-3xl sm:text-5xl tracking-[-0.03em] leading-[1.08]">
+              Cheat-Sheets &amp; <span class="text-navReference">Noun Sorter</span>
+            </h1>
+          </div>
+          <p class="text-neutral-600 text-sm sm:text-base max-w-md">
+            Rangkuman cepat 8 Parts of Speech, koleksi Collective Nouns, serta permainan refleks 45 detik untuk menyegarkan pikiran sambil belajar.
+          </p>
+        </div>
+
+        <!-- Visual Study Doodles Feature Strip using Uploaded Asset -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-12">
+          <div class="lg:col-span-5 rounded-[22px] overflow-hidden bg-white border border-neutral-200 shadow-sm flex flex-col">
+            <div class="h-48 overflow-hidden bg-cream relative">
+              <img src="assets/images/study-doodles.png" alt="English study doodles illustration" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-navReference/10 text-navReference text-[11px] font-bold uppercase tracking-wider mb-2">Sentence Breakdown</span>
+                <h2 class="font-heading font-extrabold text-xl tracking-[-0.02em] mb-2">Interactive Sentence Lab</h2>
+                <p class="text-xs text-neutral-600 mb-4">Klik kata mana saja pada kalimat di bawah ini untuk melihat analisis kelas katanya:</p>
+                <div id="ref-sentence-tokens" class="flex flex-wrap gap-2 mb-4"></div>
+              </div>
+              <div id="ref-sentence-inspector" class="rounded-xl bg-cream p-4 border-l-4 border-navReference text-sm"></div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-white/95 rounded-[22px] border border-neutral-200 p-6 sm:p-7 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="font-heading font-extrabold text-xl sm:text-2xl tracking-[-0.02em]">8 Parts of Speech Quick Reference</h2>
+              <span class="text-xs text-neutral-500">Klik baris untuk tips</span>
+            </div>
+            <div id="ref-pos-accordion" class="divide-y divide-neutral-200"></div>
+          </div>
+        </div>
+
+        <!-- 45-Second Interactive Mini-Game Break (Noun Sorter & Collective Match) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+          <div class="lg:col-span-8 rounded-[24px] bg-white border-2 border-ink overflow-hidden shadow-lg">
+            <!-- Game HUD -->
+            <div class="flex flex-wrap items-center justify-between gap-4 px-6 py-4 bg-white border-b border-neutral-200">
+              <div class="inline-flex p-1 rounded-full bg-cream border border-neutral-200" role="tablist">
+                <button type="button" class="mode-tab active" data-mode="sorter">Noun Sorter</button>
+                <button type="button" class="mode-tab" data-mode="collective">Collective Match</button>
+              </div>
+
+              <div class="flex items-center gap-5">
+                <div class="text-right">
+                  <span class="block text-[10px] font-bold uppercase tracking-widest text-neutral-400">Time</span>
+                  <strong id="game-timer" class="font-heading font-extrabold text-xl text-navReference">45s</strong>
+                </div>
+                <div class="text-right">
+                  <span class="block text-[10px] font-bold uppercase tracking-widest text-neutral-400">Score</span>
+                  <strong id="game-score" class="font-heading font-extrabold text-xl text-cardBlue">0</strong>
+                </div>
+                <div class="text-right">
+                  <span class="block text-[10px] font-bold uppercase tracking-widest text-neutral-400">Streak</span>
+                  <strong id="game-streak" class="font-heading font-extrabold text-xl text-navTenses">0×</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="w-full h-1.5 bg-neutral-200">
+              <div id="game-timer-bar" class="h-full bg-navReference transition-all duration-200" style="width:100%"></div>
+            </div>
+
+            <div class="p-6 sm:p-9 min-h-[410px] flex flex-col justify-center bg-cream/60">
+              <!-- Start / Over Overlay -->
+              <div id="game-overlay" class="text-center max-w-md mx-auto">
+                <span id="game-overlay-kicker" class="inline-block px-3 py-1 rounded-full bg-navReference/15 text-navReference text-[11px] font-bold uppercase tracking-widest mb-3">
+                  45-Second Speed Break
+                </span>
+                <h3 id="game-overlay-title" class="font-heading font-extrabold text-3xl sm:text-4xl tracking-[-0.02em] mb-3">Noun Sorter Sprint</h3>
+                <p id="game-overlay-desc" class="text-sm text-neutral-600 mb-6 leading-relaxed">
+                  Seret kartu, klik tombol bin, atau tekan keyboard <strong>1</strong> (Common), <strong>2</strong> (Proper), <strong>3</strong> (Collective) selama 45 detik!
+                </p>
+                <button type="button" id="start-game-btn" class="px-8 py-4 rounded-full bg-navReference text-white font-heading font-bold text-sm uppercase tracking-wider shadow-lg shadow-navReference/25 hover:scale-105 transition">
+                  <span>Start 45s Challenge</span> →
+                </button>
+              </div>
+
+              <!-- Live Sorter Area -->
+              <div id="sorter-play-area" class="hidden space-y-5">
+                <div class="flex justify-center">
+                  <div id="active-word-card" class="word-card-game" draggable="true">
+                    <span class="block text-[10px] font-heading font-bold uppercase tracking-widest text-cardBlue mb-1.5">Sort This Noun</span>
+                    <strong id="active-word-text" class="font-heading font-extrabold text-3xl sm:text-4xl tracking-[-0.02em] block mb-1">Jakarta</strong>
+                    <span class="text-xs text-neutral-500">Drag ke kotak di bawah atau tekan 1 / 2 / 3</span>
+                  </div>
+                </div>
+
+                <div id="game-feedback" class="text-center text-sm font-bold min-h-[24px] text-navProgress">&nbsp;</div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <button type="button" class="sort-bin-card bg-cardBlue text-white" data-bin="common">
+                    <span class="bin-shortcut">1</span>
+                    <strong class="font-heading font-extrabold text-base tracking-wide">COMMON</strong>
+                    <span class="text-xs opacity-85">General lowercase</span>
+                  </button>
+                  <button type="button" class="sort-bin-card bg-cardCoral text-ink" data-bin="proper">
+                    <span class="bin-shortcut bg-ink text-white">2</span>
+                    <strong class="font-heading font-extrabold text-base tracking-wide">PROPER</strong>
+                    <span class="text-xs opacity-80">Specific capitalized</span>
+                  </button>
+                  <button type="button" class="sort-bin-card bg-cardMaroon text-white" data-bin="collective">
+                    <span class="bin-shortcut">3</span>
+                    <strong class="font-heading font-extrabold text-base tracking-wide">COLLECTIVE</strong>
+                    <span class="text-xs opacity-85">Group as one unit</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Live Collective Match Area -->
+              <div id="collective-play-area" class="hidden space-y-5">
+                <div class="flex justify-center">
+                  <div class="word-card-game">
+                    <span class="block text-[10px] font-heading font-bold uppercase tracking-widest text-navReference mb-1.5">Match the Collective Noun</span>
+                    <strong id="collective-prompt-word" class="font-heading font-extrabold text-3xl tracking-[-0.02em] block mb-1">a flock of ...</strong>
+                    <span class="text-xs text-neutral-500">Pilih pasangan yang tepat (Keys 1–4)</span>
+                  </div>
+                </div>
+
+                <div id="collective-feedback" class="text-center text-sm font-bold min-h-[24px] text-navProgress">&nbsp;</div>
+
+                <div id="collective-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Leaderboard -->
+          <aside class="lg:col-span-4 bg-white/95 rounded-[22px] border border-neutral-200 p-6 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-heading font-extrabold text-lg tracking-[-0.02em]">🏆 Studio Leaderboard</h3>
+              <span class="text-xs text-neutral-500">Top 45s Scores</span>
+            </div>
+            <div id="leaderboard-list" class="space-y-2.5 mb-4"></div>
+            <p class="text-xs text-neutral-500 pt-3 border-t border-neutral-200">
+              Skor otomatis tersimpan atas nama <strong id="lb-current-user" class="text-ink">Student</strong>.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       SHARED-ELEMENT SMOOTH EXPAND MATERIAL DETAIL MODAL
+  ======================================================================== -->
+  <div id="card-modal" class="card-modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-card-title">
+    <div id="card-modal-backdrop" class="card-modal-backdrop"></div>
+    <div id="card-modal-sheet" class="card-modal-sheet">
+      <!-- Dynamic Color Header Matching Clicked Card -->
+      <div id="modal-hero-band" class="modal-hero-band">
+        <div class="flex items-center justify-between gap-3 mb-5">
+          <span id="modal-card-badge" class="px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-widest"></span>
+          <button type="button" id="close-modal-btn" class="w-10 h-10 rounded-full bg-black/15 hover:bg-black/25 flex items-center justify-center text-lg font-bold transition" aria-label="Close Material Detail">
+            ✕
+          </button>
+        </div>
+
+        <h2 id="modal-card-title" class="font-heading font-extrabold text-3xl sm:text-4xl tracking-[-0.03em] mb-2"></h2>
+        <p id="modal-card-short" class="text-sm sm:text-base opacity-90 max-w-2xl"></p>
+      </div>
+
+      <!-- Modal Scrollable Content -->
+      <div class="p-6 sm:p-8 space-y-6 overflow-y-auto max-h-[60vh]">
+        <div class="rounded-2xl bg-cream p-4 border border-neutral-200">
+          <span class="block text-[10px] font-heading font-bold uppercase tracking-widest text-neutral-500 mb-1">Rumus / Pola Utama</span>
+          <p id="modal-card-formula" class="font-heading font-bold text-base text-ink"></p>
+        </div>
+
+        <div>
+          <h3 class="font-heading font-bold text-sm uppercase tracking-wider text-neutral-500 mb-2">Ringkasan Materi</h3>
+          <p id="modal-card-summary" class="text-neutral-700 leading-relaxed"></p>
+        </div>
+
+        <div>
+          <h3 class="font-heading font-bold text-sm uppercase tracking-wider text-neutral-500 mb-2.5">Poin Penting</h3>
+          <ul id="modal-card-points" class="space-y-2 text-sm text-neutral-700"></ul>
+        </div>
+
+        <!-- Optional Chips (Vocabulary Examples) -->
+        <div id="modal-chips-wrap" class="hidden">
+          <h3 class="font-heading font-bold text-sm uppercase tracking-wider text-neutral-500 mb-2.5">Contoh Kosakata Kurikulum</h3>
+          <div id="modal-card-chips" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Examples -->
+        <div>
+          <h3 class="font-heading font-bold text-sm uppercase tracking-wider text-neutral-500 mb-2.5">Contoh Kalimat</h3>
+          <div id="modal-card-examples" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Interactive 8 Parts of Speech mini table when Card 01 is opened -->
+        <div id="modal-pos-interactive" class="hidden pt-2 border-t border-neutral-200">
+          <h3 class="font-heading font-bold text-sm uppercase tracking-wider text-cardBlue mb-3">Tabel Interaktif 8 Parts of Speech</h3>
+          <div id="modal-pos-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+      </div>
+
+      <!-- Modal Footer Actions -->
+      <div class="px-6 sm:px-8 py-4 bg-cream/80 border-t border-neutral-200 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <button type="button" id="modal-prev-card" class="px-4 py-2.5 rounded-full bg-white border border-neutral-300 font-heading font-bold text-xs uppercase hover:border-ink transition">← Prev</button>
+          <button type="button" id="modal-next-card" class="px-4 py-2.5 rounded-full bg-white border border-neutral-300 font-heading font-bold text-xs uppercase hover:border-ink transition">Next →</button>
+        </div>
+
+        <button type="button" id="modal-mark-read-btn" class="px-6 py-3 rounded-full bg-navProgress text-white font-heading font-bold text-xs uppercase tracking-wider shadow-md hover:scale-105 transition">
+          ✓ Tandai Sudah Dibaca
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       FOOTER
+  ======================================================================== -->
+  <footer class="relative z-10 border-t border-neutral-300/70 bg-cream/85 backdrop-blur-sm py-7">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-500">
+      <div>
+        <strong class="font-heading font-bold text-ink tracking-wide">GRAMMAR AROUND US — At Darul Muttaqien</strong>
+        <span class="mx-2">·</span>
+        <span>Epilogue + DM Sans Interactive Card Deck</span>
+      </div>
+      <div>Parts of Speech · Nouns · Subject-Verb Agreement · Tenses · Reading &amp; Listening</div>
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       DEDICATED PRINTABLE OFFICIAL WORKSHEET RESULT SLIP (@media print)
+  ======================================================================== -->
+  <section id="print-slip" class="print-slip" aria-hidden="true">
+    <div class="slip-header">
+      <div>
+        <div class="slip-kicker">AT DARUL MUTTAQIEN ISLAMIC BOARDING SCHOOL</div>
+        <h1>Official English Grammar Worksheet &amp; Performance Report</h1>
+      </div>
+      <div class="slip-stamp">GRAMMAR STUDIO</div>
+    </div>
+
+    <div class="slip-meta-grid">
+      <div><span>Student Name</span><strong id="slip-name">—</strong></div>
+      <div><span>Class</span><strong id="slip-class">—</strong></div>
+      <div><span>Report Date</span><strong id="slip-date">—</strong></div>
+      <div><span>Sessions Completed</span><strong id="slip-sessions">0</strong></div>
+    </div>
+
+    <div class="slip-summary-box">
+      <div><span>Average Score</span><strong id="slip-avg">0%</strong></div>
+      <div><span>Reading Accuracy</span><strong id="slip-reading">0%</strong></div>
+      <div><span>Listening Accuracy</span><strong id="slip-listening">0%</strong></div>
+      <div><span>Cards Completed</span><strong id="slip-modules">0 / 9</strong></div>
+    </div>
+
+    <h2 class="slip-section-title">Grammar Mastery Breakdown</h2>
+    <table class="slip-table">
+      <thead>
+        <tr>
+          <th>Grammar Topic</th>
+          <th>Correct / Attempted</th>
+          <th>Accuracy</th>
+        </tr>
+      </thead>
+      <tbody id="slip-mastery-body"></tbody>
+    </table>
+
+    <h2 class="slip-section-title">Recent Assessment History</h2>
+    <table class="slip-table">
+      <thead>
+        <tr>
+          <th>Date &amp; Time</th>
+          <th>Session ID</th>
+          <th>Reading</th>
+          <th>Listening</th>
+          <th>Total Score</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="slip-history-body"></tbody>
+    </table>
+
+    <div class="slip-signatures">
+      <div class="sig-col">
+        <div class="sig-line"></div>
+        <span>Student Signature</span>
+      </div>
+      <div class="sig-col">
+        <div class="sig-line"></div>
+        <span>English Teacher / Supervisor — At Darul Muttaqien</span>
+      </div>
+    </div>
+  </section>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
